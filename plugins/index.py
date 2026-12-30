@@ -8,7 +8,7 @@ import asyncio
 from utils import temp
 from info import ADMINS
 from pyrogram import Client, filters, enums
-from pyrogram.errors import FloodWait
+from pyrogram.errors import FloodWait, MessageIdInvalid, MessageNotModified
 from pyrogram.errors.exceptions.bad_request_400 import ChannelInvalid, ChatAdminRequired, UsernameInvalid, UsernameNotModified
 from info import INDEX_REQ_CHANNEL as LOG_CHANNEL
 from database.ia_filterdb import save_file
@@ -50,7 +50,7 @@ async def index_files(bot, query):
             reply_to_message_id=int(lst_msg_id)
         )
     
-    await msg.edit(
+    msg = await update_index_status(bot, msg,
         "Starting Indexing",
         reply_markup=InlineKeyboardMarkup(
             [[InlineKeyboardButton('Cancel', callback_data='index_cancel')]]
@@ -156,6 +156,23 @@ async def set_skip_number(bot, message):
         await message.reply("Provide a skip number.")
 
 
+async def update_index_status(bot, msg, text, reply_markup=None):
+    if msg is None:
+        return None
+    try:
+        await msg.edit_text(text, reply_markup=reply_markup)
+    except MessageNotModified:
+        return msg
+    except MessageIdInvalid:
+        # Keep the Cancel button usable if the progress message was deleted.
+        try:
+            return await bot.send_message(msg.chat.id, text, reply_markup=reply_markup)
+        except Exception:
+            logger.exception("Could not replace indexing status, continuing without updates")
+            return None
+    return msg
+
+
 async def index_files_to_db(lst_msg_id, chat, msg, bot):
     total_files = 0
     duplicate = 0
@@ -170,7 +187,7 @@ async def index_files_to_db(lst_msg_id, chat, msg, bot):
             temp.CANCEL = False
             async for message in bot.iter_messages(chat, lst_msg_id, temp.CURRENT):
                 if temp.CANCEL:
-                    await msg.edit(
+                    await update_index_status(bot, msg,
                         f"Indexing cancelled!\n\n"
                         f"Saved: <code>{total_files}</code>\n"
                         f"Duplicates: <code>{duplicate}</code>\n"
@@ -178,13 +195,12 @@ async def index_files_to_db(lst_msg_id, chat, msg, bot):
                         f"Non-Media: <code>{no_media + unsupported}</code> (Unsupported: {unsupported})\n"
                         f"Errors: <code>{errors}</code>"
                     )
-                    break
+                    return
 
                 current += 1
 
                 # Update progress every 30 messages
                 if current % 30 == 0:
-                    current_text = msg.text or msg.caption
                     new_text = (
                         f"Total messages fetched: <code>{current}</code>\n"
                         f"Total saved: <code>{total_files}</code>\n"
@@ -193,11 +209,10 @@ async def index_files_to_db(lst_msg_id, chat, msg, bot):
                         f"Non-Media: <code>{no_media + unsupported}</code> (Unsupported: {unsupported})\n"
                         f"Errors: <code>{errors}</code>"
                     )
-                    if current_text != new_text:
-                        await msg.edit_text(
-                            text=new_text,
-                            reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('Cancel', callback_data='index_cancel')]])
-                        )
+                    msg = await update_index_status(
+                        bot, msg, new_text,
+                        reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('Cancel', callback_data='index_cancel')]])
+                    )
 
                 if message.empty:
                     deleted += 1
@@ -227,9 +242,9 @@ async def index_files_to_db(lst_msg_id, chat, msg, bot):
 
         except Exception as e:
             logger.exception(e)
-            await msg.edit(f'Error: {e}')
+            await update_index_status(bot, msg, f'Error: {e}')
         else:
-            await msg.edit(
+            await update_index_status(bot, msg,
                 f"Indexing completed!\n\n"
                 f"Saved: <code>{total_files}</code>\n"
                 f"Duplicates: <code>{duplicate}</code>\n"
