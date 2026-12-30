@@ -20,7 +20,7 @@ def is_enabled(value, default):
 SESSION = environ.get('SESSION', 'TechVJBot')
 API_ID = int(environ.get('API_ID', '23990433'))
 API_HASH = environ.get('API_HASH', 'e6c4b6ee1933711bc4da9d7d17e1eb20')
-BOT_TOKEN = environ.get('BOT_TOKEN', "6300056570:AAHEy2Sgf6v3wJRTbZjyzQHsg31OJg9pcj0")
+BOT_TOKEN = environ.get('BOT_TOKEN', "6300056570:AAHGwpNxm8MqsAt7OzdSdEu8N6oWwxfGySs")
 
 # Bot settings
 CACHE_TIME = int(environ.get('CACHE_TIME', 1800))
