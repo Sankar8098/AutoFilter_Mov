@@ -17,6 +17,11 @@ from database.join_reqs import JoinReqs
 from bs4 import BeautifulSoup
 from shortzy import Shortzy
 
+# Both the main and clone menus share the YEARS list imported from info.
+for _year in ("2026", "2027"):
+    if _year not in YEARS:
+        YEARS.append(_year)
+
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 join_db = JoinReqs
