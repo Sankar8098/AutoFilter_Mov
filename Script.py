@@ -4,6 +4,22 @@
 
 
 class script(object):
+    FILE_WARNING = (
+        "<b>❗ முக்கிய அறிவிப்பு | IMPORTANT</b>\n\n"
+        "பதிப்புரிமை காரணமாக இந்தக் கோப்பு அல்லது வீடியோ <b>10 நிமிடங்களில்</b> இந்த உரையாடலிலிருந்து நீக்கப்படும். "
+        "அதற்குள் இதை <b>Saved Messages</b> பகுதிக்கு ஃபார்வர்டு செய்து, அங்கிருந்து பதிவிறக்கத் தொடங்குங்கள்.\n\n"
+        "This file or video will be deleted from this chat in <b>10 minutes</b> due to copyright concerns. "
+        "Please forward it to <b>Saved Messages</b> and start your download there."
+    )
+
+    FILES_WARNING = (
+        "<b>❗ முக்கிய அறிவிப்பு | IMPORTANT</b>\n\n"
+        "பதிப்புரிமை காரணமாக இந்தக் கோப்புகளும் வீடியோக்களும் <b>10 நிமிடங்களில்</b> இந்த உரையாடலிலிருந்து நீக்கப்படும். "
+        "அதற்குள் அனைத்தையும் <b>Saved Messages</b> பகுதிக்கு ஃபார்வர்டு செய்து, அங்கிருந்து பதிவிறக்கத் தொடங்குங்கள்.\n\n"
+        "These files and videos will be deleted from this chat in <b>10 minutes</b> due to copyright concerns. "
+        "Please forward them all to <b>Saved Messages</b> and start downloading them there."
+    )
+
     START_TXT = """<b><blockquote>Hᴇʟʟᴏ {}, ᴍʏ ɴᴀᴍᴇ <a href=https://t.me/{}>{}</a></blockquote>
     
 ɪ ᴀᴍ【 ʟᴀᴛᴇꜱᴛ ᴀᴅᴠᴀɴᴄᴇᴅ 】ᴀɴᴅ ᴘᴏᴡᴇʀꜰᴜʟ ᴀᴜᴛᴏ ꜰɪʟᴛᴇʀ ʙᴏᴛ+└ᴀᴡᴇꜱᴏᴍᴇ ꜰɪʟᴛᴇʀ┘+├ꜰɪʟᴇ ꜱᴛᴏʀᴇ ʙᴏᴛ┤+☞ᴍᴀɴᴜᴀʟ ꜰɪᴛᴇʀ☜ ᴀɴᴅ ᢵᴄᴜꜱᴛᴏᴍɪᴢᴇᴅ ꜱʜᴏʀᴛɴᴇʀ ꜱᴜᴘᴘᴏʀᴛᢴ ᢾᴀɴᴅ ʙᴇꜱᴛ ᴜɪ ᴘᴇʀꜰᴏʀᴍᴀɴᴄᴇᢿ</b>"""
