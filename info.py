@@ -55,15 +55,15 @@ MULTIPLE_DATABASE = bool(environ.get('MULTIPLE_DATABASE', True)) # Set True or F
 
 DATABASE_URI = environ.get('DATABASE_URI', "mongodb+srv://sankarlloyd123_db_user:Sankar123@insta.pjbexpg.mongodb.net/") # IF Multiple Database Is False Then Fill Only This Database Url.
 if MULTIPLE_DATABASE == True:
-    USER_DB_URI = DATABASE_URI
-    OTHER_DB_URI = DATABASE_URI
-    FILE_DB_URI = DATABASE_URI
-    SEC_FILE_DB_URI = DATABASE_URI
+    USER_DB_URI = environ.get('USER_DB_URI', DATABASE_URI)
+    OTHER_DB_URI = environ.get('OTHER_DB_URI', DATABASE_URI)
+    FILE_DB_URI = environ.get('FILE_DB_URI', DATABASE_URI)
+    SEC_FILE_DB_URI = environ.get('SEC_FILE_DB_URI', FILE_DB_URI)
 else:
-    USER_DB_URI = DATABASE_URI # This Db is for User Data Store
-    OTHER_DB_URI = environ.get('OTHER_DB_URI', "mongodb+srv://Autofilter2:Autofilter2@autofilter2.") # This Db Is For Other Data Store
-    FILE_DB_URI = environ.get('FILE_DB_URI', "") # This Db Is For File Data Store
-    SEC_FILE_DB_URI = environ.get('SEC_FILE_DB_URI', "") # This Db is for File Data Store When First Db Is Going To Be Full.
+    USER_DB_URI = environ.get('USER_DB_URI', DATABASE_URI)
+    OTHER_DB_URI = environ.get('OTHER_DB_URI', DATABASE_URI)
+    FILE_DB_URI = environ.get('FILE_DB_URI', DATABASE_URI)
+    SEC_FILE_DB_URI = environ.get('SEC_FILE_DB_URI', FILE_DB_URI)
     
 DATABASE_NAME = environ.get('DATABASE_NAME', "techvjfilterbot")
 COLLECTION_NAME = environ.get('COLLECTION_NAME', 'collection')
